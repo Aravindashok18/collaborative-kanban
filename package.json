@@ -1,0 +1,22 @@
+{
+  "name": "collaborative-kanban",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time collaborative Kanban boards for organizations and their branches, with strict tenant isolation",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "db:dev": "npm --prefix backend run db:dev",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build && npm --prefix backend ci --omit=dev",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix backend test",
+    "bench": "npm --prefix backend run bench",
+    "e2e": "npm --prefix e2e run e2e"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

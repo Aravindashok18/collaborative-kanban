@@ -1,0 +1,100 @@
+erDiagram
+    organizations ||--o{ tenants : "has branches"
+    organizations ||--o{ memberships : "grants roles in"
+    tenants ||--o{ memberships : "grants roles in"
+    users ||--o{ memberships : "holds"
+    tenants ||--o{ boards : "owns"
+    boards ||--o{ columns : "has"
+    columns ||--o{ tasks : "holds"
+    boards ||--o{ tasks : "contains"
+    users |o--o{ tasks : "assigned_to"
+    tenants ||--o{ activity_logs : "records"
+    users |o--o{ activity_logs : "performed"
+    tenants ||--o{ idempotency_keys : "scopes"
+    users ||--o{ idempotency_keys : "owns"
+
+    organizations {
+        uuid id PK
+        varchar name
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    tenants {
+        uuid id PK
+        uuid organization_id FK
+        varchar name "unique per organization"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    users {
+        uuid id PK
+        varchar name
+        varchar email "unique, case-insensitive"
+        text password_hash "bcrypt"
+        int token_version "revokes refresh tokens"
+        timestamptz created_at
+    }
+    memberships {
+        uuid id PK
+        uuid user_id FK
+        uuid organization_id FK
+        uuid tenant_id FK "NULL for org_admin"
+        varchar role "org_admin, tenant_admin, member"
+        timestamptz created_at
+    }
+    boards {
+        uuid id PK
+        uuid organization_id FK
+        uuid tenant_id FK "isolation key"
+        varchar name
+        text description
+        uuid created_by FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    columns {
+        uuid id PK
+        uuid board_id FK
+        uuid tenant_id FK "isolation key"
+        varchar name
+        int position
+        timestamptz created_at
+    }
+    tasks {
+        uuid id PK
+        uuid board_id FK
+        uuid column_id FK
+        uuid tenant_id FK "isolation key"
+        varchar title
+        text description
+        uuid assigned_to FK
+        varchar priority "low, medium, high, urgent"
+        date due_date
+        text_array labels
+        float8 position "fractional ordering"
+        int version "optimistic lock"
+        uuid created_by FK
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at "soft delete"
+    }
+    activity_logs {
+        uuid id PK
+        uuid tenant_id FK "isolation key"
+        uuid user_id FK
+        uuid board_id "no FK, history outlives boards"
+        varchar entity_type
+        uuid entity_id
+        varchar action
+        jsonb details
+        timestamptz created_at
+    }
+    idempotency_keys {
+        uuid user_id PK
+        varchar key PK
+        uuid tenant_id FK
+        text request_hash
+        int status
+        jsonb response
+        timestamptz created_at
+    }
