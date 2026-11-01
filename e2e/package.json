@@ -1,0 +1,13 @@
+{
+  "name": "kanban-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser end-to-end test (real Chrome, two sessions) and README screenshots",
+  "scripts": {
+    "e2e": "node ui.e2e.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}
