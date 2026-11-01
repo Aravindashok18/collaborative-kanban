@@ -7,6 +7,10 @@ other's changes instantly, and every branch's data stays strictly isolated from 
 
 *Two separate browser sessions. Arjun drags "Set Up CI Pipeline" to Testing; Priya's screen already shows it.*
 
+**Run it:** [local setup](#11-installation-and-setup) takes about two minutes (no PostgreSQL install needed), or deploy your
+own copy in one click:
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Aravindashok18/collaborative-kanban)
+
 **Contents:**
 [Problem](#2-the-business-problem) ·
 [Features](#3-features) ·
@@ -315,6 +319,10 @@ httpOnly refresh cookie needs no CORS) and one PostgreSQL database. *New → Blu
 `JWT_SECRET` is generated automatically. Remove `SEED_DEMO` for anything beyond a demo: it publishes known passwords.
 Free Render instances sleep after inactivity, so the first request can take about a minute, and the free database
 expires after 30 days.
+
+> **Status:** the blueprint has not been deployed yet, so it is **untested on Render**. The same production build and
+> start command (`npm run build`, `npm start`, `STATIC_DIR`, `NODE_ENV=production`) *were* verified from a fresh clone
+> against an empty PostgreSQL, including login, WebSocket presence and session restore in real Chrome.
 
 ## 14. API documentation
 
