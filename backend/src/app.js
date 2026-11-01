@@ -36,7 +36,7 @@ export function createApp() {
   if (indexHtml && fs.existsSync(indexHtml)) {
     app.use(express.static(env.staticDir, { index: false, maxAge: env.isProd ? '1h' : 0 }));
     app.use((req, res, next) => {
-      if (req.method !== 'GET' || req.path.startsWith('/socket.io')) return next();
+      if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/socket.io')) return next();
       res.sendFile(path.resolve(indexHtml));
     });
   }
