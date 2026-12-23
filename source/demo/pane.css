@@ -1,0 +1,4 @@
+/* Two panes share one screen here, so columns are narrower than in the full app. */
+@media (min-width: 480px) {
+  .column { width: 226px; }
+}

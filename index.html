@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Live demo of Collaborative Kanban: two people on one board, with React, Express, Socket.IO and PostgreSQL." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Collaborative Kanban: live demo</title>
+    <style>:root{--ink:#101828;--bar:#1d2939;--line:#344054;--soft:#d0d5dd;--accent:#7f9cf5}*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--ink);color:#fff;flex-direction:column;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex}header{background:var(--bar);flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 16px;display:flex}h1{margin:0;font-size:16px}header p{color:var(--soft);flex:320px;margin:0}a{color:#c7d7fe}button,select{font:inherit;color:#fff;background:#344054;border:1px solid #667085;border-radius:6px;padding:5px 10px}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}main{flex:1;grid-template-columns:1fr 1fr;gap:2px;min-height:0;display:grid}section{flex-direction:column;min-width:0;min-height:0;display:flex}section>label{background:var(--bar);color:var(--soft);align-items:center;gap:8px;padding:7px 12px;display:flex}select{flex:1;min-width:0;max-width:380px}iframe{background:#fff;border:0;flex:1;width:100%}nav{display:none}#status{text-align:center;grid-column:1/-1;margin:auto;padding:24px}dialog{max-width:560px;color:var(--ink);border:0;border-radius:10px;padding:20px 24px}dialog a{color:#1d4ed8}dialog h2{margin:0 0 8px;font-size:18px}dialog li{margin:6px 0}dialog button{margin-top:8px}@media (max-width:900px){main{grid-template-columns:1fr}nav{gap:8px;display:flex}nav button[aria-pressed=true]{color:var(--ink);background:#fff}section.off{display:none}}</style>
+    <script type="module" crossorigin src="./assets/index-DniHNZuj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  </head>
+  <body>
+    <header>
+      <h1>Collaborative Kanban</h1>
+      <p>Two people on one board. Drag a card on one side and watch it move on the other.</p>
+      <nav aria-label="Choose a person"><button type="button" data-pane="0" aria-pressed="true">Person 1</button><button type="button" data-pane="1" aria-pressed="false">Person 2</button></nav>
+      <button type="button" id="about">About this demo</button>
+      <a href="https://github.com/Aravindashok18/collaborative-kanban">Code on GitHub</a>
+    </header>
+    <main><p id="status" role="status">Loading…</p></main>
+    <dialog aria-labelledby="about-title">
+      <h2 id="about-title">About this demo</h2>
+      <p>The project's own React app and Express API run in this page, on PostgreSQL compiled for the browser (PGlite). Nothing you type leaves your computer, and the sample data returns when you reload.</p>
+      <p>What differs from the full version on GitHub:</p>
+      <ul>
+        <li>Live updates pass between the two panes inside the page. The full version sends them with Socket.IO over WebSockets.</li>
+        <li>The browser database has one connection, so requests queue. On a server, PostgreSQL row locks handle requests that arrive together.</li>
+        <li>Small stand-ins replace Node's network, file and token-signing modules, which browsers don't have.</li>
+      </ul>
+      <button type="button" id="close">Close</button>
+    </dialog>
+  </body>
+</html>
