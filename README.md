@@ -7,6 +7,9 @@ other's changes instantly, and every branch's data stays strictly isolated from 
 
 *Two separate browser sessions. Arjun drags "Set Up CI Pipeline" to Testing; Priya's screen already shows it.*
 
+**Live demo:** https://aravindashok18.github.io/collaborative-kanban/ (two people on one board; the React app and Express API
+run in your browser on PGlite, and *About this demo* lists what differs from the full version)
+
 **Run it:** [local setup](#11-installation-and-setup) takes about two minutes (no PostgreSQL install needed), or deploy your
 own copy in one click:
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Aravindashok18/collaborative-kanban)
